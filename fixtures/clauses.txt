@@ -1,0 +1,11 @@
+SUPPLY AGREEMENT NO. 2026-17 (FICTIONAL SAMPLE FOR TESTING ONLY)
+Section 9. Delay and force majeure.
+9.1 The supplier pays a penalty of 0.5% of the order value per day of delay, up to 20% of the order value.
+9.2 A delay is excused only for the days on which an event listed below prevents delivery.
+1. [EVENT] Natural disaster such as flood, earthquake or storm.
+2. [EVENT] Closure of a port, border crossing or road by a public authority.
+3. [EVENT] War, riot or sabotage that stops transport.
+4. [EVENT] Quarantine or public health order that stops transport.
+5. [EXCLUDED] Increase in fuel, material or labor prices.
+6. [EXCLUDED] Shortage of drivers or other staff.
+7. [EXCLUDED] Breakdown of the supplier's own plant or vehicles.

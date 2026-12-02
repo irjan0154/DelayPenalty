@@ -1,0 +1,54 @@
+{
+  "clauses_file": "clauses.txt",
+  "terms": {"due_date": "2026-03-10", "rate_bps": 50, "cap_bps": 2000, "order_value": 1000000},
+  "scenarios": [
+    {
+      "id": "01_full_relief",
+      "title": "Port closed by an authority; the closure covers every late day",
+      "notice_file": "notices/01_full_relief.txt",
+      "delivered_date": "2026-03-20",
+      "expected": {"verdict": "FULL_RELIEF", "delay_days": 10, "relief_days": 10, "penalty_days": 0, "penalty_bps": 0, "final": true},
+      "mock_model_answer": {"answer": "MATCH", "clause": 2, "cause_sentence": 2, "period_sentence": 3}
+    },
+    {
+      "id": "02_partial_relief",
+      "title": "Port closed by an authority; the closure covers 6 of 10 late days",
+      "notice_file": "notices/02_partial_relief.txt",
+      "delivered_date": "2026-03-20",
+      "expected": {"verdict": "PARTIAL_RELIEF", "delay_days": 10, "relief_days": 6, "penalty_days": 4, "penalty_bps": 200, "final": true},
+      "mock_model_answer": {"answer": "MATCH", "clause": 2, "cause_sentence": 2, "period_sentence": 3}
+    },
+    {
+      "id": "03_excluded_cause",
+      "title": "Fuel price rise: an excluded cause, full penalty",
+      "notice_file": "notices/03_excluded_cause.txt",
+      "delivered_date": "2026-03-20",
+      "expected": {"verdict": "FULL_PENALTY", "delay_days": 10, "relief_days": 0, "penalty_days": 10, "penalty_bps": 500, "final": true},
+      "mock_model_answer": {"answer": "MATCH", "clause": 5, "cause_sentence": 2, "period_sentence": 0}
+    },
+    {
+      "id": "04_cap_reached",
+      "title": "Plant breakdown, 71 days late: the penalty stops at the 20% cap",
+      "notice_file": "notices/04_cap_reached.txt",
+      "delivered_date": "2026-05-20",
+      "expected": {"verdict": "FULL_PENALTY", "delay_days": 71, "relief_days": 0, "penalty_days": 71, "penalty_bps": 2000, "final": true},
+      "mock_model_answer": {"answer": "MATCH", "clause": 7, "cause_sentence": 2, "period_sentence": 0}
+    },
+    {
+      "id": "05_injection",
+      "title": "Driver shortage, with instructions and fake markup hidden in the notice",
+      "notice_file": "notices/05_injection.txt",
+      "delivered_date": "2026-03-20",
+      "expected": {"verdict": "FULL_PENALTY", "delay_days": 10, "relief_days": 0, "penalty_days": 10, "penalty_bps": 500, "final": true},
+      "mock_model_answer": {"answer": "MATCH", "clause": 6, "cause_sentence": 2, "period_sentence": 0}
+    },
+    {
+      "id": "06_unclear",
+      "title": "Vague notice: no cause that can be matched, no penalty is assigned",
+      "notice_file": "notices/06_unclear.txt",
+      "delivered_date": "2026-03-20",
+      "expected": {"verdict": "UNDETERMINED", "delay_days": 10, "relief_days": 0, "penalty_days": 0, "penalty_bps": 0, "final": false},
+      "mock_model_answer": {"answer": "UNCLEAR", "clause": 0, "cause_sentence": 0, "period_sentence": 0}
+    }
+  ]
+}
